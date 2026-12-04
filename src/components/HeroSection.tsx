@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Download, Sparkles, Terminal, Cloud, ShieldCheck, Database, Cpu, Mail } from 'lucide-react';
 import { GithubIcon, FacebookIcon } from '@/components/Icons';
 import Image from 'next/image';
+import CVDownloadModal from '@/components/CVDownloadModal';
 import { useLanguage } from '@/context/LanguageContext';
 
 const typingTitles = [
@@ -14,14 +15,12 @@ const typingTitles = [
   'Data Mining Researcher',
 ];
 
-const CV_DOWNLOAD_URL =
-  'https://drive.google.com/uc?export=download&id=1f-6BZpzIiHrDzOiHGVpmoKG1MbFLYKqJ';
-
 export default function HeroSection() {
   const { t } = useLanguage();
   const [titleIndex, setTitleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isCVModalOpen, setIsCVModalOpen] = useState(false);
 
   useEffect(() => {
     const targetTitle = typingTitles[titleIndex];
@@ -174,10 +173,10 @@ export default function HeroSection() {
                 <span>{t.hero.ctaContact}</span>
               </a>
 
-              <a
-                href={CV_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => setIsCVModalOpen(true)}
+                aria-haspopup="dialog"
                 className="w-full sm:w-auto relative group px-8 py-4 rounded-xl text-sm sm:text-base font-semibold text-white overflow-hidden shadow-xl shadow-purple-500/25 transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 group-hover:opacity-90 transition-opacity" />
@@ -185,7 +184,7 @@ export default function HeroSection() {
                   <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform duration-300" />
                   {t.hero.ctaDownloadCV}
                 </span>
-              </a>
+              </button>
             </motion.div>
 
             <motion.div
@@ -279,6 +278,8 @@ export default function HeroSection() {
 
         </div>
       </div>
+
+      <CVDownloadModal isOpen={isCVModalOpen} onClose={() => setIsCVModalOpen(false)} />
     </section>
   );
 }
